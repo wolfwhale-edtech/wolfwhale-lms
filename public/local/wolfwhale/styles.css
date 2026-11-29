@@ -768,3 +768,140 @@ body.ww-aero-page {
     .ww-launcher::before, .ww-launcher::after, .ww-launcher .ww-tile::before { display: none; }
     .ww-aero-page :focus-visible { outline-color: Highlight; }
 }
+
+/* Classroom tasks use a compact horizontal layout and keep the live fact beside its action. */
+.ww-workspace .ww-home-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .85rem;
+}
+
+.ww-workspace .ww-tile,
+.ww-workspace .ww-tile.is-empty {
+    --ww-glyph: #196a97;
+    --ww-glyph-light: #58b5dd;
+    --ww-glyph-dark: #135576;
+    --ww-tint: #d4eaf4;
+    background: linear-gradient(154deg, #fff 8%, #f7fcff 51%, var(--ww-tint));
+    border-radius: 1.25rem;
+    box-shadow: inset 0 0 0 2px #fffffff0, 0 2px 0 #5396b04d, 0 6px 14px -8px #21648473;
+}
+
+.ww-workspace .ww-tile::before {
+    height: 48%;
+    border-radius: 1.1rem 1.1rem 45% 40% / 1.1rem 1.1rem 18% 22%;
+}
+
+.ww-workspace .ww-tile:is(.ww-tile-post, .ww-tile-messages) {
+    --ww-glyph: #3d4db8;
+    --ww-glyph-light: #8997eb;
+    --ww-glyph-dark: #313c91;
+    --ww-tint: #dfe6fe;
+}
+
+.ww-workspace .ww-tile:is(.ww-tile-points, .ww-tile-goal, .ww-tile-attendance) {
+    --ww-glyph: #149a9a;
+    --ww-glyph-light: #59c7b7;
+    --ww-glyph-dark: #10686d;
+    --ww-tint: #d6f2e8;
+}
+
+.ww-workspace .ww-tile:is(.ww-tile-marking, .ww-tile-marks) {
+    --ww-glyph: #e6b325;
+    --ww-glyph-light: #ffdc78;
+    --ww-glyph-dark: #956818;
+    --ww-tint: #f5ecce;
+}
+
+.ww-workspace .ww-tile.ww-tile-stuck {
+    --ww-glyph: #d64545;
+    --ww-glyph-light: #f28c75;
+    --ww-glyph-dark: #9a373a;
+    --ww-tint: #ffe7de;
+}
+
+.ww-workspace .ww-tile .ww-tile-link {
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    gap: clamp(.65rem, 1.2vw, 1rem);
+    min-height: 6.75rem;
+    padding: .85rem 3.5rem .85rem .95rem;
+    text-align: start;
+}
+
+.ww-workspace .ww-tile .ww-tile-icon {
+    flex: 0 0 auto;
+    width: 4rem;
+    height: 4rem;
+    color: #fff;
+    border: 1px solid var(--ww-glyph-dark);
+    border-radius: 1rem;
+    background: linear-gradient(165deg, var(--ww-glyph-light), var(--ww-glyph) 46%, var(--ww-glyph-dark) 48%, var(--ww-glyph));
+    box-shadow: inset 0 1px 1px 1px #fffa, inset 0 -2px 2px #17485c50, 0 2px 3px #20527024;
+}
+
+.ww-workspace .ww-tile .ww-tile-icon svg {
+    width: 2.35rem;
+    height: 2.35rem;
+}
+
+.ww-workspace .ww-tile-icon [fill="#fff"] { fill: var(--ww-glyph-dark); }
+.ww-workspace .ww-tile-icon [stroke="#fff"] { stroke: var(--ww-glyph-dark); }
+
+.ww-workspace .ww-tile-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .17rem;
+    min-width: 0;
+}
+
+.ww-workspace .ww-tile-word {
+    font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+}
+
+.ww-workspace .ww-tile .ww-tile-fact {
+    color: #2c536a;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.ww-workspace .ww-tile > .ww-speak:not([hidden]) {
+    top: 50%;
+    right: .45rem;
+    transform: translateY(-50%);
+}
+
+@media (max-width: 64rem) {
+    .ww-workspace .ww-home-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 40rem) {
+    .ww-workspace .ww-home-tiles {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .6rem;
+    }
+
+    .ww-workspace .ww-tile .ww-tile-link {
+        min-height: 5.4rem;
+    }
+
+    .ww-workspace .ww-tile .ww-tile-icon {
+        width: 3rem;
+        height: 3rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    .ww-workspace::before {
+        top: -.5rem;
+        right: 0;
+        width: 1.8rem;
+        height: 1.8rem;
+    }
+}
