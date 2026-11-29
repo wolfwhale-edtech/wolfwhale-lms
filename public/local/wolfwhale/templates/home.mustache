@@ -26,25 +26,16 @@
         <h2>{{#str}}home, local_wolfwhale{{/str}}</h2>
         {{> local_wolfwhale/read_button }}
     </div>
-    <div class="ww-home-tiles">
-        {{#tiles}}
-        <article class="ww-tile ww-tile-{{id}}{{#empty}} is-empty{{/empty}}"{{#ispoints}} data-ww-points="{{fact}}"{{/ispoints}}{{#isbadges}} data-ww-badges="{{badgecount}}"{{/isbadges}}>
-            <a class="ww-tile-link" href="{{url}}" aria-label="{{speech}}" title="{{speech}}">
-                <span class="ww-tile-icon" aria-hidden="true">{{> local_wolfwhale/student_icons }}</span>
-                <span class="ww-tile-word">{{word}}</span>
-            </a>
-            {{> local_wolfwhale/tile_speech }}
-        </article>
-        {{/tiles}}
+    <div class="ww-home-tiles ww-activity-tiles">
+        {{#activitytiles}}
+            {{> local_wolfwhale/student_tile }}
+        {{/activitytiles}}
     </div>
-    {{#tiles}}
-        {{#ispoints}}
-        <div class="ww-reward-total">
-            <span><strong>{{fact}}</strong> {{word}}</span>
-            <span>{{levelword}} <strong>{{levelfact}}</strong></span>
-        </div>
-        {{/ispoints}}
-    {{/tiles}}
+    <div class="ww-home-tiles ww-learning-tiles">
+        {{#learningtiles}}
+            {{> local_wolfwhale/student_tile }}
+        {{/learningtiles}}
+    </div>
     <div class="ww-goals">
         {{> local_wwpoints/goals }}
     </div>
