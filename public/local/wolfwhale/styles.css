@@ -1082,7 +1082,7 @@ body.ww-aero-student {
 }
 
 /* Light refracts across the shallow water. The colour and reflections are painted once. */
-body.ww-aero-student {
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) {
     background-color: #75e0e2;
     --ww-water-colour:
         radial-gradient(ellipse at 11% 34%, #87edff52, transparent 42%),
@@ -1094,12 +1094,12 @@ body.ww-aero-student {
     background-repeat: no-repeat;
 }
 
-body.ww-aero-student #page-wrapper {
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) #page-wrapper {
     isolation: isolate;
 }
 
 /* A small seamless tile adds the light reflections from the student design. */
-body.ww-aero-student #page-wrapper::before {
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) #page-wrapper::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -1113,7 +1113,7 @@ body.ww-aero-student #page-wrapper::before {
 }
 
 /* The bubble uses a coloured rim and two small reflected highlights. */
-body.ww-aero-student {
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) {
     --ww-bubble:
         radial-gradient(ellipse 9% 4% at 33% 13%, white 0 42%, #fffb 68%, transparent),
         radial-gradient(ellipse 3% 2% at 40% 10%, white, transparent),
@@ -1137,9 +1137,9 @@ body.ww-aero-student {
         );
 }
 
-body.ww-aero-student .ww-student::before,
-body.ww-aero-student .ww-student::after,
-body.ww-aero-student #page-wrapper::after {
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) :is(.ww-student, .login-layout-right)::before,
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) :is(.ww-student, .login-layout-right)::after,
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) #page-wrapper::after {
     content: "";
     position: fixed;
     pointer-events: none;
@@ -1152,7 +1152,7 @@ body.ww-aero-student #page-wrapper::after {
     box-shadow: inset 0 0 2px 1px #fff, inset -3px -4px 8px #a4faff, inset 6px 3px 9px #a3c5ff;
 }
 
-body.ww-aero-student .ww-student::before {
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) :is(.ww-student, .login-layout-right)::before {
     width: calc(clamp(7rem, 13vw, 13rem));
     aspect-ratio: 1;
     height: auto;
@@ -1161,7 +1161,7 @@ body.ww-aero-student .ww-student::before {
     transform: scaleX(-1) rotate(-33deg);
 }
 
-body.ww-aero-student #page-wrapper::after {
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) #page-wrapper::after {
     width: calc(clamp(9rem, 20.5vw, 20rem));
     aspect-ratio: 1;
     top: 21vh;
@@ -1169,7 +1169,7 @@ body.ww-aero-student #page-wrapper::after {
     transform: rotate(-33deg);
 }
 
-body.ww-aero-student .ww-student::after {
+:is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) :is(.ww-student, .login-layout-right)::after {
     width: calc(clamp(10rem, 24vw, 24rem));
     aspect-ratio: 1;
     height: auto;
@@ -1179,29 +1179,29 @@ body.ww-aero-student .ww-student::after {
 }
 
 @media (max-width: 38rem) {
-    body.ww-aero-student .ww-student::before {
+    :is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) :is(.ww-student, .login-layout-right)::before {
         left: -5.5rem;
         top: 6rem;
     }
-    body.ww-aero-student #page-wrapper::after {
+    :is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) #page-wrapper::after {
         right: -7.5rem;
         top: 32%;
     }
-    body.ww-aero-student .ww-student::after {
+    :is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) :is(.ww-student, .login-layout-right)::after {
         left: -7rem;
         bottom: -5.5rem;
     }
 }
 
 @media (forced-colors: active) {
-    body.ww-aero-student {
+    :is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) {
         /* stylelint-disable-next-line csstree/validator -- Forced-colors system colour. */
         background: Canvas;
     }
-    body.ww-aero-student #page-wrapper::before,
-    body.ww-aero-student #page-wrapper::after,
-    body.ww-aero-student .ww-student::before,
-    body.ww-aero-student .ww-student::after {
+    :is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) #page-wrapper::before,
+    :is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) #page-wrapper::after,
+    :is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) :is(.ww-student, .login-layout-right)::before,
+    :is(body.ww-aero-student, #page-login-index:has(.ww-signin-wordmark)) :is(.ww-student, .login-layout-right)::after {
         display: none;
     }
 }

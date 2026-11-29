@@ -27,7 +27,7 @@
     }
 }}
 <div class="loginform">
-    <h1 class="ww-wordmark d-lg-none mb-4">WOLFWHALE</h1>
+    <h1 class="ww-wordmark ww-signin-wordmark">WolfWhale</h1>
     {{#maintenance}}
         <div class="alert alert-danger login-maintenance">{{{maintenance}}}</div>
     {{/maintenance}}
@@ -51,13 +51,11 @@
     </form>
     {{#google}}
         <a class="btn ww-oauth" href="{{url}}">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="#2f5d8a" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#2f5d8a"/></svg>
             {{#str}}google, auth_wwpicture{{/str}}
         </a>
     {{/google}}
     {{#microsoft}}
         <a class="btn ww-oauth" href="{{url}}">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" fill="#2f5d8a"/><rect x="13" y="3" width="8" height="8" fill="#2f5d8a"/><rect x="3" y="13" width="8" height="8" fill="#2f5d8a"/><rect x="13" y="13" width="8" height="8" fill="#2f5d8a"/></svg>
             {{#str}}microsoft, auth_wwpicture{{/str}}
         </a>
     {{/microsoft}}
