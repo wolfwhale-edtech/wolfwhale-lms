@@ -480,3 +480,908 @@ body[id^="page-local-wolfwhale-"] #region-main-box {
         box-shadow: none;
     }
 }
+
+/* The pinned CSS validator understands fluid length functions inside calc(). */
+/* Picture launcher. Pages opt in so the normal learning and editing views keep their layout. */
+body.ww-aero-page {
+    --ww-ink: #123758;
+    --ww-depth: #174b74;
+    --ww-edge: #619db6;
+    --ww-pearl: linear-gradient(#fff, #f7fdff 47%, #dceff6 50%, #f8fdff);
+    background-color: #c3edf4;
+    background-image:
+        radial-gradient(ellipse 90% 44% at 90% 105%, transparent 76%, #fff5 76.6%, transparent 77.7%),
+        radial-gradient(ellipse 85% 40% at 8% 120%, transparent 92%, #ffffff45 93%, transparent 95%),
+        radial-gradient(ellipse at 18% 0%, #ffffffb8, transparent 37%),
+        radial-gradient(ellipse at 93% 84%, #92ebc299, transparent 44%),
+        linear-gradient(155deg, #67c2f1, #bceaff 48%, #a3ebdf);
+}
+
+.ww-aero-page #page-wrapper {
+    background: transparent;
+}
+
+.ww-aero-page #page.drawers .main-inner {
+    position: relative;
+    max-width: 76rem;
+    margin-top: 0;
+    padding: calc(clamp(1.2rem, 3.5vw, 3.3rem)) .75rem 2rem;
+    background: transparent;
+}
+
+.ww-aero-page .navbar.fixed-top {
+    background: linear-gradient(180deg, #fff 0%, #f6fcff 48%, #e2f3fb 51%, #f5fcff 100%);
+    border-bottom: 1px solid #7aafc7;
+    box-shadow: inset 0 -1px #fff, 0 2px 8px #16618624;
+}
+
+.ww-aero-page .navbar :is(.navbar-toggler, .nav-link, .btn, [role="button"]),
+.ww-aero-page .btn-footer-popover {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.ww-aero-page .ww-launcher {
+    position: relative;
+    isolation: isolate;
+    color: var(--ww-ink);
+}
+
+.ww-launcher::before,
+.ww-launcher::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 6rem;
+    height: 6rem;
+    border: 1px solid #ffffffa8;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 31% 18%, #fffffff0 0 4%, transparent 12%),
+        radial-gradient(circle at 45% 40%, transparent 54%, #ffffff91 76%, #3da3ca69 87%, #fff 100%);
+    box-shadow: inset 1px 2px 5px #fff9, inset -3px -5px 7px #5cb8e145;
+    pointer-events: none;
+}
+
+.ww-launcher::before {
+    top: -.7rem;
+    right: 15%;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.ww-launcher::after {
+    left: -1.5rem;
+    bottom: -1.5rem;
+}
+
+.ww-launcher-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 0 0 calc(clamp(1rem, 2vw, 1.75rem));
+}
+
+.ww-launcher-head h2 {
+    margin: 0 auto 0 0;
+    color: var(--ww-ink);
+    font-size: calc(clamp(2rem, 4.2vw, 3.4rem));
+    font-weight: 720;
+    line-height: 1.06;
+    letter-spacing: -.04em;
+    text-shadow: 0 1px 0 #ffffffc9;
+}
+
+.ww-launcher .ww-speak:not([hidden]) {
+    top: .5rem;
+    right: .5rem;
+    width: 44px;
+    height: 44px;
+    color: #922f35;
+    background: var(--ww-pearl);
+    border: 1px solid #7692a1;
+    box-shadow: inset 0 0 0 2px #fffd, 0 2px 4px #24536a26;
+}
+
+.ww-launcher .ww-speak svg {
+    width: 1.23rem;
+    height: 1.23rem;
+}
+
+.ww-launcher .ww-read:not([hidden]) {
+    position: static;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 46px;
+    margin: 0;
+    padding: .45rem 1rem;
+    gap: .45rem;
+    color: var(--ww-ink);
+    font-size: 1.06rem;
+}
+
+.ww-launcher .ww-read svg {
+    color: #a33039;
+}
+
+.ww-launcher .ww-home-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.ww-launcher .ww-tile {
+    flex: 0 0 calc((100% - 3rem) / 4);
+    min-width: 0;
+    display: flex;
+    border: 1px solid var(--ww-edge);
+    border-radius: 1.7rem;
+    background: var(--ww-card-glass);
+    --ww-card-glass:
+        radial-gradient(ellipse at 15% 3%, #ffffffe6, transparent 44%),
+        linear-gradient(170deg, #f5fdff 0%, #f4fbffed 36%, #e9f9ffdf 52%, var(--ww-tint, #b5e6fb) 100%);
+    box-shadow:
+        inset 0 0 0 2px #fffffff5,
+        inset 0 -6px 8px var(--ww-tint, #b5e6fb),
+        0 3px 0 #5396b057,
+        0 9px 18px -9px #21648473;
+}
+
+.ww-launcher .ww-tile.is-empty {
+    background: var(--ww-card-glass);
+}
+
+.ww-launcher .ww-tile::before {
+    inset: 3px 4px auto;
+    height: 46%;
+    border-radius: 1.48rem 1.48rem 48% 40% / 1.48rem 1.48rem 14% 16%;
+    background: linear-gradient(175deg, #fffc, #ffffff24);
+    border-bottom: 1px solid #fffa;
+}
+
+.ww-launcher .ww-tile-due {
+    --ww-tint: #b3efdd;
+}
+.ww-launcher .ww-tile-badges {
+    --ww-tint: #f9df9c;
+}
+.ww-launcher .ww-tile-messages {
+    --ww-tint: #c9ccfb;
+}
+.ww-launcher .ww-tile-library {
+    --ww-tint: #ceddfb;
+}
+.ww-launcher .ww-tile-points {
+    --ww-tint: #a9e8de;
+}
+
+.ww-launcher .ww-tile .ww-tile-link {
+    width: 100%;
+    flex-flow: column nowrap;
+    justify-content: center;
+    gap: .4rem;
+    min-height: calc(clamp(11.4rem, 16vw, 14rem));
+    padding: 2.5rem .75rem 1rem;
+    color: var(--ww-ink);
+    border-radius: inherit;
+}
+
+.ww-launcher .ww-tile-word {
+    font-size: calc(clamp(1.22rem, 2vw, 1.85rem));
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.ww-launcher .ww-tile-icon,
+.ww-launcher .ww-tile.is-empty .ww-tile-icon {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+}
+
+.ww-launcher .ww-tile-icon svg {
+    width: calc(clamp(4.8rem, 8vw, 7.1rem));
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.ww-launcher .ww-goal .ww-speak:not([hidden]) {
+    position: static;
+}
+
+.ww-launcher .ww-goal-bar {
+    box-shadow: inset 0 1px 3px #0f555950;
+}
+
+.ww-launcher .ww-goal-bar > span {
+    background: linear-gradient(#6bdfce, #149a9a 58%, #107a7f);
+}
+
+.ww-aero-page .logininfo a {
+    text-decoration: underline;
+}
+
+.ww-aero-page :is(a, button, input, select):focus-visible {
+    outline: 3px solid #123758;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #fff;
+}
+
+@media (hover: hover) {
+    .ww-launcher .ww-tile:hover {
+        border-color: var(--ww-depth);
+    }
+
+    .ww-launcher .ww-tile-link:hover .ww-tile-word {
+        text-decoration: underline;
+        text-underline-offset: .15em;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ww-launcher .ww-tile-link:active .ww-tile-icon {
+        transform: scale(.97);
+    }
+
+    .ww-launcher .ww-earned .ww-tile-icon {
+        animation: ww-reward-rise .85s ease-in-out 1;
+    }
+
+    @keyframes ww-reward-rise {
+        35% {
+            transform: translateY(-.5rem) rotate(-4deg) scale(1.07);
+        }
+        68% {
+            transform: translateY(-.14rem) rotate(2deg);
+        }
+    }
+}
+
+@media (max-width: 55rem) {
+    .ww-launcher .ww-tile {
+        flex-basis: calc((100% - 2rem) / 3);
+    }
+}
+
+@media (max-width: 38rem) {
+    .ww-launcher .ww-home-tiles {
+        gap: .65rem;
+    }
+    .ww-launcher .ww-tile {
+        flex-basis: calc((100% - .65rem) / 2);
+    }
+    .ww-launcher .ww-tile .ww-tile-link {
+        min-height: 10rem;
+        padding: 2.4rem .4rem .85rem;
+    }
+    .ww-launcher .ww-tile-icon svg {
+        width: 4.65rem;
+    }
+    .ww-launcher::before {
+        right: 35%;
+    }
+    .ww-launcher::after {
+        left: 0;
+    }
+}
+
+@media (max-width: 19rem) {
+    .ww-launcher .ww-tile {
+        flex-basis: 100%;
+    }
+}
+
+@media (forced-colors: active) {
+    .ww-launcher::before,
+    .ww-launcher::after,
+    .ww-launcher .ww-tile::before {
+        display: none;
+    }
+    .ww-aero-page :focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+/* The approved desktop composition uses four activity tiles above three wider learning tiles. */
+body.ww-aero-student {
+    --ww-ink: #05084c;
+    --ww-unit: min(.06725vw, .09452svh);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.ww-aero-student #page.drawers {
+    margin-top: calc(clamp(4.4rem, 9.3svh, 7rem));
+    padding-inline: 0;
+}
+
+.ww-aero-student #page.drawers .main-inner {
+    width: 100%;
+    max-width: none;
+    padding: calc(clamp(1.1rem, 5.16svh, 4.2rem)) 0 1rem;
+    margin: 0;
+}
+
+.ww-aero-student #page.drawers div[role="main"],
+.ww-aero-student #region-main {
+    padding: 0;
+}
+
+.ww-aero-student .ww-student {
+    width: calc(min(83.75vw, 98rem));
+    max-width: none;
+    margin-inline: auto;
+}
+
+.ww-student .ww-launcher-head {
+    min-height: calc(80 * var(--ww-unit));
+    padding-inline-start: 1.35vw;
+    margin-bottom: calc(clamp(1.35rem, 3.36svh, 2.8rem));
+    flex-wrap: nowrap;
+}
+
+.ww-student .ww-launcher-head h2 {
+    margin: 0 auto 0 0;
+    font: 750 clamp(3rem, calc(77 * var(--ww-unit)), 6rem) / 1 system-ui, sans-serif;
+    letter-spacing: -.045em;
+    text-shadow: 0 2px 1px #d4f7ff;
+}
+
+.ww-student .ww-read:not([hidden]) {
+    min-width: calc(220 * var(--ww-unit));
+    min-height: max(46px, calc(74 * var(--ww-unit)));
+    gap: .55em;
+    padding: .18em .75em;
+    font: 700 clamp(1.2rem, calc(34 * var(--ww-unit)), 2.5rem) / 1 "Segoe UI", Arial, sans-serif;
+    color: var(--ww-ink);
+    background: linear-gradient(165deg, white, #ecfaff 41%, #bcdff0 71%, #edfaff);
+    border: 2px solid #f5ffff;
+    border-radius: 3rem;
+    box-shadow: inset 4px 3px 5px white, inset -3px -4px 5px #80c3e1, 0 3px 8px #0088be79;
+}
+
+.ww-student .ww-read svg {
+    width: 1.5em;
+    height: 1.5em;
+    color: #ce181f;
+}
+
+.ww-student .ww-home-tiles {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: calc(clamp(.65rem, 1.04vw, 1.2rem));
+}
+
+.ww-student .ww-learning-tiles {
+    width: 96.5%;
+    margin: calc(clamp(1.1rem, 2.75svh, 2.1rem)) auto 0;
+}
+
+.ww-student .ww-home-tiles .ww-tile {
+    --ww-pane: #9fe4ff;
+    --ww-rim: #38b8ec;
+    min-width: 0;
+    border: 2px solid #f4ffff;
+    border-radius: clamp(1.5rem, calc(44 * var(--ww-unit)), 3.3rem);
+    background:
+        radial-gradient(ellipse at 17% 6%, #eafaff99, transparent 38%),
+        radial-gradient(ellipse at 55% 53%, #e7fbffc9 17%, transparent 78%),
+        linear-gradient(155deg, #c5eafbe0 0%, #d5f7ffbc 48%, var(--ww-pane));
+    box-shadow:
+        inset 3px 4px 7px 1px #fff,
+        inset -2px -3px 4px #fffffff0,
+        inset 0 -9px 12px -3px var(--ww-rim),
+        inset 6px 0 9px -4px var(--ww-rim),
+        0 2px 2px var(--ww-rim),
+        0 8px 14px -5px #087c9a77;
+}
+
+.ww-student .ww-tile::before {
+    inset: 3px 4px 4px;
+    height: auto;
+    border: 2px solid #ffffff80;
+    border-radius: inherit;
+    box-shadow: inset 4px 5px 5px #fffd, inset 0 -3px 5px var(--ww-rim);
+    background:
+        radial-gradient(ellipse 24% 9% at 11% 4%, #fff 3%, #ffffffb3 27%, transparent 78%),
+        linear-gradient(137deg, #fffc, transparent 10% 91%, #ffffffe0);
+}
+
+.ww-student .ww-home-tiles .ww-tile-due,
+.ww-student .ww-home-tiles .ww-tile-points {
+    --ww-pane: #a0f8cd;
+    --ww-rim: #42cf9b;
+}
+.ww-student .ww-home-tiles .ww-tile-badges {
+    --ww-pane: #ffdf91;
+    --ww-rim: #edbb52;
+}
+.ww-student .ww-home-tiles .ww-tile-messages {
+    --ww-pane: #acc1ff;
+    --ww-rim: #6699ef;
+}
+.ww-student .ww-home-tiles .ww-tile-library {
+    --ww-pane: #afd2ff;
+    --ww-rim: #679eee;
+}
+
+.ww-student .ww-tile .ww-tile-link {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: end;
+    justify-content: stretch;
+    gap: calc(12 * var(--ww-unit));
+    min-height: calc(max(13rem, 30.5svh));
+    padding: calc(max(2.5rem, 4.5svh)) .5rem calc(max(1.25rem, 3.15svh));
+}
+
+.ww-student .ww-tile-icon {
+    height: 100%;
+    align-self: stretch;
+}
+
+.ww-student .ww-tile-icon .ww-picture,
+.ww-student .ww-tile-icon svg {
+    width: 86%;
+    height: clamp(5rem, calc(182 * var(--ww-unit)), 14rem);
+    object-fit: contain;
+}
+
+.ww-student .ww-tile-word {
+    font: 750 clamp(1.65rem, calc(44 * var(--ww-unit)), 3.3rem) / 1.1 system-ui, sans-serif;
+    color: var(--ww-ink);
+    letter-spacing: -.035em;
+    text-shadow: 0 1px 1px white;
+}
+
+.ww-student .ww-learning-tiles .ww-tile-link {
+    min-height: calc(max(14rem, 32.22svh));
+    padding-top: calc(max(2.5rem, 4.4svh));
+    padding-bottom: calc(max(1.35rem, 3.3svh));
+    gap: calc(20 * var(--ww-unit));
+}
+
+.ww-student .ww-learning-tiles .ww-tile-word {
+    font-size: clamp(1.65rem, calc(48 * var(--ww-unit)), 3.5rem);
+}
+
+.ww-student .ww-learning-tiles .ww-picture {
+    height: clamp(5rem, calc(177 * var(--ww-unit)), 13rem);
+}
+
+.ww-student .ww-tile-points .ww-tile-link {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: max(6px, calc(11 * var(--ww-unit)));
+    padding-top: calc(max(1.45rem, 2.65svh));
+    padding-bottom: calc(max(1rem, 2.8svh));
+}
+
+.ww-student .ww-tile-points .ww-tile-icon :is(img, svg) {
+    height: clamp(4.45rem, calc(148 * var(--ww-unit)), 11rem);
+}
+
+.ww-student .ww-point-stats {
+    display: flex;
+    justify-content: center;
+    gap: .35em;
+    width: 100%;
+    margin-top: .15em;
+    color: var(--ww-ink);
+    font-size: clamp(.94rem, calc(23 * var(--ww-unit)), 1.55rem);
+    font-weight: 650;
+    line-height: 1.1;
+}
+
+.ww-student .ww-point-stats > span {
+    display: grid;
+    place-items: center;
+    width: 41%;
+    min-height: max(2.1rem, calc(55 * var(--ww-unit)));
+    padding: .25rem;
+    overflow-wrap: anywhere;
+    border: 2px solid #57a8b0;
+    border-radius: .8em;
+    background: linear-gradient(white, #e5faf8 45%, #baeee2);
+    box-shadow: inset 0 0 0 2px #fffd, 0 1px 2px white;
+}
+
+.ww-student .ww-tile > .ww-speak:not([hidden]) {
+    inset: clamp(.5rem, calc(15 * var(--ww-unit)), 1.1rem) clamp(.55rem, calc(14 * var(--ww-unit)), 1rem) auto auto;
+    width: max(44px, calc(57 * var(--ww-unit)));
+    height: max(44px, calc(44 * var(--ww-unit)));
+    border: 1px solid #ffc5c3;
+    border-bottom-color: #a6171a;
+    border-radius: .8rem;
+    color: white;
+    background: linear-gradient(157deg, #ff7579, #f72b30 41%, #e7191f 48%, #bd1120);
+    box-shadow: inset 1px 2px 2px #fff9, inset -1px -2px 2px #aa1722, 0 3px 4px #0e516850;
+}
+
+.ww-student .ww-tile > .ww-speak svg {
+    width: 75%;
+    height: 77%;
+}
+
+.ww-student .ww-goals:not(:empty) {
+    margin-block-start: 1rem;
+}
+
+@media (max-width: 47.99rem) {
+    body.ww-aero-student {
+        --ww-unit: .65px;
+    }
+    .ww-aero-student .ww-student {
+        width: calc(100% - 1.35rem);
+    }
+    .ww-aero-student #page.drawers .main-inner {
+        padding-top: 1.1rem;
+    }
+    .ww-student .ww-launcher-head {
+        margin-bottom: .85rem;
+    }
+    .ww-student .ww-launcher-head h2 {
+        font-size: 2.65rem;
+    }
+    .ww-student .ww-home-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: row;
+        gap: .6rem;
+    }
+    .ww-student .ww-learning-tiles {
+        width: 100%;
+        margin-top: .6rem;
+    }
+    .ww-student .ww-learning-tiles .ww-tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - .3rem);
+        justify-self: center;
+    }
+    .ww-student .ww-tile .ww-tile-link,
+    .ww-student .ww-learning-tiles .ww-tile-link {
+        min-height: 11.2rem;
+        padding: 2.7rem .3rem .8rem;
+        gap: .4rem;
+    }
+    .ww-student .ww-tile-icon .ww-picture,
+    .ww-student .ww-tile-icon svg {
+        height: 5.3rem;
+    }
+    .ww-student .ww-home-tiles .ww-tile-word {
+        font-size: calc(clamp(1.18rem, 5.5vw, 1.7rem));
+    }
+    .ww-student .ww-tile-points .ww-tile-link {
+        padding-block: 1.9rem .45rem;
+        gap: .2rem;
+    }
+    .ww-student .ww-tile-points .ww-tile-icon :is(img, svg) {
+        height: 3.6rem;
+    }
+    .ww-student .ww-point-stats {
+        gap: .2em;
+        font-size: .82rem;
+    }
+    .ww-student .ww-point-stats > span {
+        width: auto;
+        min-height: 1.7rem;
+        padding: .13rem .4rem;
+    }
+}
+
+@media (max-width: 19rem) {
+    .ww-student .ww-home-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ww-student .ww-learning-tiles .ww-tile:last-child:nth-child(odd) {
+        width: 100%;
+    }
+}
+
+/* Light refracts across the shallow water. The colour and reflections are painted once. */
+body.ww-aero-student {
+    background-color: #75e0e2;
+    --ww-water-colour:
+        radial-gradient(ellipse at 11% 34%, #87edff52, transparent 42%),
+        radial-gradient(ellipse at 89% 21%, #32a8ff70, transparent 44%),
+        radial-gradient(ellipse at 43% 82%, #b4f5d830, transparent 44%),
+        linear-gradient(180deg, #28a1fd 0%, #55c8fb 19%, #75e0f6 46%, #80e8f0 65%, #91eae6 100%);
+    background-image: var(--ww-water-colour);
+    background-size: 100% 100vh;
+    background-repeat: no-repeat;
+}
+
+body.ww-aero-student #page-wrapper {
+    isolation: isolate;
+}
+
+/* A small seamless tile adds the light reflections from the student design. */
+body.ww-aero-student #page-wrapper::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    --ww-water-size: clamp(41rem, 54vw, 54rem) clamp(8.5rem, 17vh, 12rem);
+    background: url([[pix:local_wolfwhale|aero/water]]) center 13vh / var(--ww-water-size) repeat;
+    mask-image:
+        radial-gradient(ellipse 59% 17% at 49% 22%, #000c, transparent),
+        linear-gradient(180deg, transparent 5%, #0007 17%, #0003 32%, #0004 46%, #000d 62%, #000a 81%, #000c);
+}
+
+/* The bubble uses a coloured rim and two small reflected highlights. */
+body.ww-aero-student {
+    --ww-bubble:
+        radial-gradient(ellipse 9% 4% at 33% 13%, white 0 42%, #fffb 68%, transparent),
+        radial-gradient(ellipse 3% 2% at 40% 10%, white, transparent),
+        radial-gradient(ellipse 10% 23% at 13% 47%, #a0f8ff55, transparent),
+        radial-gradient(circle at 49% 50%, transparent 53%, #4299e861 59%, #96d4ff66 62%, transparent 67%),
+        radial-gradient(circle at 47% 46%, transparent 58%, #d9fdff75 63%, #f7ffffb8 67%, #8ecbf9aa 69%, transparent 71%),
+        conic-gradient(
+            from 16deg at 50% 50%,
+            #c5d4ff11,
+            #78e6ffbd 9%,
+            #75a1ff96 17%,
+            #efafffa6 22%,
+            #ffebadd6 28%,
+            #8ff7eeab 36%,
+            #7faaff80 48%,
+            #c79fffbb 56%,
+            #9cf9ffbb 66%,
+            #e69affab 76%,
+            #a1f3ff80 87%,
+            #c5d4ff11
+        );
+}
+
+body.ww-aero-student .ww-student::before,
+body.ww-aero-student .ww-student::after,
+body.ww-aero-student #page-wrapper::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    inset: auto;
+    border-radius: 50%;
+    border: 1px solid #f1fcff;
+    background: var(--ww-bubble);
+    mask-image: radial-gradient(circle at center, transparent 0 25%, #0002 38%, #0009 48%, #000d 55%, #000 70%);
+    box-shadow: inset 0 0 2px 1px #fff, inset -3px -4px 8px #a4faff, inset 6px 3px 9px #a3c5ff;
+}
+
+body.ww-aero-student .ww-student::before {
+    width: calc(clamp(7rem, 13vw, 13rem));
+    aspect-ratio: 1;
+    height: auto;
+    top: 10vh;
+    left: calc(clamp(-6rem, -6.4vw, -3.4rem));
+    transform: scaleX(-1) rotate(-33deg);
+}
+
+body.ww-aero-student #page-wrapper::after {
+    width: calc(clamp(9rem, 20.5vw, 20rem));
+    aspect-ratio: 1;
+    top: 21vh;
+    right: calc(clamp(-13.5rem, -14vw, -6.6rem));
+    transform: rotate(-33deg);
+}
+
+body.ww-aero-student .ww-student::after {
+    width: calc(clamp(10rem, 24vw, 24rem));
+    aspect-ratio: 1;
+    height: auto;
+    left: calc(clamp(-12.6rem, -12.5vw, -5.3rem));
+    bottom: calc(clamp(-13rem, -13.6vw, -5.6rem));
+    transform: scaleX(-1) rotate(-33deg);
+}
+
+@media (max-width: 38rem) {
+    body.ww-aero-student .ww-student::before {
+        left: -5.5rem;
+        top: 6rem;
+    }
+    body.ww-aero-student #page-wrapper::after {
+        right: -7.5rem;
+        top: 32%;
+    }
+    body.ww-aero-student .ww-student::after {
+        left: -7rem;
+        bottom: -5.5rem;
+    }
+}
+
+@media (forced-colors: active) {
+    body.ww-aero-student {
+        /* stylelint-disable-next-line csstree/validator -- Forced-colors system colour. */
+        background: Canvas;
+    }
+    body.ww-aero-student #page-wrapper::before,
+    body.ww-aero-student #page-wrapper::after,
+    body.ww-aero-student .ww-student::before,
+    body.ww-aero-student .ww-student::after {
+        display: none;
+    }
+}
+
+/* Style the native navigation so the drawer, custom menus and account actions keep their usual behaviour. */
+.ww-aero-student {
+    --ww-bar-top: clamp(.4rem, .8vw, .75rem);
+    --ww-bar-height: clamp(3.75rem, 5.8vw, 5.6rem);
+    --ww-bar-ink: #08184c;
+}
+
+.ww-aero-student .navbar.fixed-top {
+    top: var(--ww-bar-top);
+    inset-inline: calc(clamp(.4rem, 1.4vw, 1.6rem));
+    height: var(--ww-bar-height);
+    padding-inline: calc(clamp(.4rem, 2.8vw, 3rem)) calc(clamp(.4rem, 1vw, 1rem));
+    color: var(--ww-bar-ink);
+    border: 2px solid #fcffff;
+    border-radius: 5rem;
+    background: linear-gradient(180deg, #f5ffff 0%, #d3f0ff 17%, #c1e7fc 47%, #91d8fb 61%, #d7f6ff 88%, #b3e8fe);
+    box-shadow:
+        inset 0 0 0 2px #d6f3fe,
+        inset 3px 4px 6px #fff,
+        inset -3px -5px 7px #5bb6df,
+        0 2px 1px #287ba6,
+        0 6px 13px #00669340;
+}
+
+.ww-aero-student .navbar.fixed-top .container-fluid {
+    gap: calc(clamp(.25rem, .9vw, 1rem));
+}
+
+.ww-aero-student .navbar .navbar-brand {
+    /* stylelint-disable-next-line declaration-no-important -- Overrides the Boost utility on this element. */
+    display: inline-flex !important;
+    align-items: center;
+    flex: 0 1 auto;
+    min-height: 44px;
+    max-width: none;
+    /* stylelint-disable-next-line declaration-no-important -- Overrides the Boost utility on this element. */
+    margin-inline-end: calc(clamp(.2rem, 1.3vw, 1.25rem)) !important;
+    /* Site name stays in the link. The official logo is the visible mark. */
+    font-size: 0;
+    white-space: nowrap;
+}
+
+/* Official logo on a white pill. Height drives the width at the file's ratio, so it is never stretched.
+   The whale, WOLFWHALE and Learning Management System stay together. */
+.ww-aero-student .navbar-brand:not(:has(.logo))::before {
+    content: "";
+    flex: 0 0 auto;
+    box-sizing: content-box;
+    height: calc(var(--ww-bar-height) - .85rem);
+    width: calc((var(--ww-bar-height) - .85rem) * 3.126);
+    padding: .1rem .35rem;
+    border: 1px solid #f4fbff;
+    border-radius: 999px;
+    background: #fff center / contain no-repeat url("[[pix:theme|logo]]");
+    background-origin: content-box;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 2px #8ec8e266;
+}
+
+.ww-aero-student .navbar .primary-navigation {
+    align-self: center;
+    height: 74%;
+    padding-inline-start: calc(clamp(.2rem, 2.5vw, 2.5rem));
+    border-inline-start: 1px solid #519bc6;
+}
+
+.ww-aero-student .navbar .primary-navigation :is(.mds-nav-pill, .more-nav > .nav-item > .nav-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: calc(clamp(44px, 3.7vw, 3.6rem));
+    padding: .3rem calc(clamp(.5rem, 1.5vw, 1.5rem));
+    color: var(--ww-bar-ink);
+    font: 680 calc(clamp(1rem, 1.95vw, 1.9rem))/1.1 system-ui, sans-serif;
+    border: 1px solid transparent;
+    border-radius: 5rem;
+    white-space: nowrap;
+}
+
+.ww-aero-student .navbar .primary-navigation :is(.mds-nav-pill, .more-nav > .nav-item > .nav-link):hover {
+    background: #e3f6ff;
+}
+
+.ww-aero-student .navbar .primary-navigation :is(.mds-nav-pill, .more-nav > .nav-item > .nav-link)[aria-current] {
+    color: #fff;
+    background: linear-gradient(#1473c5, #0967be 46%, #004ea9 52%, #085fb6);
+    text-shadow: 0 1px 1px #00356b;
+    border-color: #0a6bc1;
+    box-shadow: inset 0 2px 2px #87d7ff, inset 0 -2px 2px #378ed9, 0 1px 2px #4a99c9;
+}
+
+.ww-aero-student .navbar .mds-nav-pill__indicator {
+    display: none;
+}
+.ww-aero-student .navbar .mds-nav-pill__label {
+    font: inherit;
+    color: inherit;
+}
+
+.ww-aero-student .navbar #usernavigation {
+    align-items: center;
+    gap: calc(clamp(.1rem, .5vw, .6rem));
+    color: var(--ww-bar-ink);
+}
+
+.ww-aero-student #usernavigation > .divider {
+    display: none;
+}
+
+.ww-aero-student #usernavigation :is(.popover-region-toggle, #user-menu-toggle, .editmode-switch-form .form-check) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: calc(clamp(44px, 3.9vw, 3.8rem));
+    min-width: calc(clamp(44px, 4.3vw, 4.2rem));
+    padding: .3rem calc(clamp(.4rem, .9vw, .9rem));
+    color: var(--ww-bar-ink);
+    background: linear-gradient(#fff, #eafbff 48%, #c6e7fc 55%, #e6faff);
+    border: 1px solid #ebffff;
+    border-radius: 3rem;
+    box-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #8cbcdf, 0 1px 2px #4f94be;
+}
+
+.ww-aero-student #usernavigation .popover-region-toggle .icon {
+    font-size: calc(clamp(1.1rem, 1.85vw, 1.75rem));
+    height: auto;
+    width: auto;
+    margin: 0;
+}
+
+/* The actual profile picture remains visible for students who have one. */
+.ww-aero-student #user-menu-toggle .userinitials {
+    color: transparent;
+    background:
+        radial-gradient(circle at 50% 29%, #153a75 0 24%, transparent 26%),
+        radial-gradient(ellipse 45% 51% at 50% 99%, #153a75 96%, transparent 100%);
+}
+.ww-aero-student #usernavigation .userfirstname {
+    /* stylelint-disable-next-line declaration-no-important -- Overrides the Boost utility on this element. */
+    display: none !important;
+}
+
+.ww-aero-student .navbar :is(.navbar-brand, .mds-nav-pill, #user-menu-toggle, .popover-region-toggle):focus-visible {
+    outline: 3px solid #08184c;
+    outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+    .ww-aero-student .navbar.fixed-top {
+        padding-inline: .2rem;
+    }
+    .ww-aero-student .navbar.fixed-top .container-fluid {
+        gap: .15rem;
+        padding-inline: .15rem;
+    }
+    .ww-aero-student .navbar .navbar-brand {
+        /* stylelint-disable-next-line declaration-no-important -- Overrides the Boost utility on this element. */
+        margin-inline-end: 0 !important;
+        max-width: 58%;
+        font-size: 0;
+    }
+    .ww-aero-student .navbar-brand:not(:has(.logo))::before {
+        height: calc(var(--ww-bar-height) - 1.35rem);
+        width: calc((var(--ww-bar-height) - 1.35rem) * 3.126);
+        padding: .08rem .2rem;
+    }
+    .ww-aero-student #usernavigation :is(.popover-region-toggle, #user-menu-toggle) {
+        padding: .15rem;
+    }
+    .ww-aero-student .navbar #usernavigation {
+        gap: 2px;
+    }
+}
+
+@media (forced-colors: active) {
+    .ww-aero-student .navbar .mds-nav-pill[aria-current="page"] {
+        border: 2px solid Highlight;
+    }
+}

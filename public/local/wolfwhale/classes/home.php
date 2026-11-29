@@ -101,6 +101,43 @@ class home {
     }
 
     /**
+     * Put the student's existing destinations in the desktop menu and mobile drawer.
+     *
+     * @param \navigation_node $navigation The primary navigation for this request.
+     * @param array[] $tiles The links already resolved for the signed-in student.
+     */
+    public static function prepare_navigation(\navigation_node $navigation, array $tiles): void {
+        $homelabel = get_string('home', 'local_wolfwhale');
+        $home = $navigation->get('myhome');
+        if (!$home) {
+            $home = $navigation->add($homelabel, self::url(), \navigation_node::TYPE_CUSTOM, null, 'wwstudenthome');
+        }
+        $home->text = $homelabel;
+        $home->action = self::url();
+        // A separately enabled site-home link remains available alongside the student's Home.
+        if ($sitehome = $navigation->get('home')) {
+            $sitehome->text = get_string('sitehome');
+            $sitehome->make_inactive();
+        }
+        $home->make_active();
+
+        $byid = array_column($tiles, null, 'id');
+        foreach (['courses', 'library', 'messages'] as $id) {
+            if (!isset($byid[$id])) {
+                continue;
+            }
+            $tile = $byid[$id];
+            $url = new \moodle_url($tile['url']);
+            $courses = $id === 'courses' ? $navigation->get('mycourses') : null;
+            if ($courses && $courses->action instanceof \moodle_url && $courses->action->compare($url)) {
+                $courses->text = $tile['word'];
+                continue;
+            }
+            $navigation->add($tile['word'], $url, \navigation_node::TYPE_CUSTOM, null, 'wwstudent' . $id);
+        }
+    }
+
+    /**
      * Tiles for the logged-in person, in display order.
      *
      * Badges are left out when badges are switched off. Messages are left out
@@ -145,11 +182,25 @@ class home {
         foreach ($goals as $goal) {
             $speech[] = $goal['speech'];
         }
+        $learning = [];
+        $activity = [];
+        foreach ($tiles as $tile) {
+            if (in_array($tile['id'], ['courses', 'points', 'library'], true)) {
+                $learning[] = $tile;
+            } else {
+                $activity[] = $tile;
+            }
+        }
         return [
             'tiles' => $tiles,
+            'activitytiles' => $activity,
+            'learningtiles' => $learning,
+            'artroot' => (new \moodle_url('/local/wolfwhale/pix/aero'))->out(false),
             'goals' => $goals,
             'screenspeech' => implode(' ', $speech),
             'read' => get_string('read', 'local_wolfwhale'),
+            // Distinguish logins and impersonated users on a shared computer without exposing their identifiers.
+            'rewardsession' => hash_hmac('sha256', 'local_wolfwhale/rewards/' . $USER->id, sesskey()),
         ];
     }
 
@@ -208,14 +259,16 @@ class home {
         $word = get_string('badges', 'local_wolfwhale');
         $url = (new \moodle_url('/badges/mybadges.php'))->out(false);
         $count = count($badges);
+        $fact = (string) $count;
         if ($count === 0) {
-            return self::tile('badges', $word, get_string('none', 'local_wolfwhale'), true, $url);
-        }
-        if ($count === 1) {
+            $fact = get_string('none', 'local_wolfwhale');
+        } else if ($count === 1) {
             $badge = reset($badges);
-            return self::tile('badges', $word, self::plain_name($badge->name), false, $url);
+            $fact = self::plain_name($badge->name);
         }
-        return self::tile('badges', $word, (string) $count, false, $url);
+        $tile = self::tile('badges', $word, $fact, $count === 0, $url);
+        $tile['badgecount'] = $count;
+        return $tile;
     }
 
     /**
@@ -285,7 +338,7 @@ class home {
         $tile = self::tile('points', $word, (string) $total, false, $url);
         $tile['levelword'] = get_string('level', 'local_wwpoints');
         $tile['levelfact'] = (string) $level;
-        $tile['avatar'] = \local_wwpoints\avatar::svg_for((int) $USER->id);
+        $tile['avatar'] = \local_wwpoints\avatar::svg_for((int) $USER->id, false);
         $tile['speech'] = get_string('pointspeech', 'local_wwpoints', (object) [
             'points' => $total,
             'level' => $level,

@@ -76,10 +76,15 @@ class avatar {
      * The picture for one person. A person with no saved parts gets the plain one.
      *
      * @param int $userid
+     * @param bool $includedefault Draw the plain avatar when no parts have been saved.
      * @return string SVG markup. It contains no text from the person.
      */
-    public static function svg_for(int $userid): string {
-        return self::svg(self::parts_for($userid));
+    public static function svg_for(int $userid, bool $includedefault = true): string {
+        $parts = self::saved_parts_for($userid);
+        if (!$parts && !$includedefault) {
+            return '';
+        }
+        return self::svg($parts ?: self::defaults());
     }
 
     /**
@@ -89,16 +94,27 @@ class avatar {
      * @return array<string, string>
      */
     public static function parts_for(int $userid): array {
+        return self::saved_parts_for($userid) ?: self::defaults();
+    }
+
+    /**
+     * Read the saved selection once, preserving the distinction between a plain selection and no selection.
+     *
+     * @param int $userid The person to read.
+     * @return string[] Chosen parts, or an empty array before the first save.
+     */
+    private static function saved_parts_for(int $userid): array {
         global $DB;
 
         $saved = $userid > 0 ? $DB->get_record('local_wwpoints_avatar', ['userid' => $userid]) : false;
+        if (!$saved) {
+            return [];
+        }
         $parts = self::defaults();
-        if ($saved) {
-            foreach (self::PARTS as $part) {
-                $value = (string) $saved->$part;
-                if (self::known($part, $value)) {
-                    $parts[$part] = $value;
-                }
+        foreach (self::PARTS as $part) {
+            $value = (string) $saved->$part;
+            if (self::known($part, $value)) {
+                $parts[$part] = $value;
             }
         }
         return $parts;

@@ -46,9 +46,12 @@ $data = \local_wolfwhale\home::export();
 $PAGE->set_context(context_user::instance($USER->id));
 $PAGE->set_url(\local_wolfwhale\home::url());
 $PAGE->set_pagelayout('base');
+$PAGE->add_body_class('ww-aero-page');
+$PAGE->add_body_class('ww-aero-student');
 $PAGE->set_secondary_navigation(false);
 $PAGE->set_title(get_string('home', 'local_wolfwhale'));
 $PAGE->set_heading(get_string('home', 'local_wolfwhale'));
+\local_wolfwhale\home::prepare_navigation($PAGE->primarynav, $data['tiles']);
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_wolfwhale/home', $data);
