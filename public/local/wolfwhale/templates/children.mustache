@@ -22,7 +22,7 @@
 {{#several}}
 <div class="ww-children">
     {{#children}}
-    <a class="ww-child{{#current}} is-current{{/current}}" href="{{url}}">{{name}}</a>
+    <a class="ww-child{{#current}} is-current{{/current}}" href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{name}}</a>
     {{/children}}
 </div>
 {{/several}}

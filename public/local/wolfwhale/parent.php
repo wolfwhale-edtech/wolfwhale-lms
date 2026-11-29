@@ -29,7 +29,9 @@ require_login();
 
 $child = \local_wolfwhale\parents::resolve(optional_param('child', 0, PARAM_INT));
 $data = \local_wolfwhale\parents::export((int) $child->id);
-\local_wolfwhale\parents::setup_page('home', new moodle_url('/local/wolfwhale/parent.php', ['child' => $child->id]));
+\local_wolfwhale\parents::setup_page('parentdashboard', new moodle_url('/local/wolfwhale/parent.php', ['child' => $child->id]));
+
+$PAGE->add_body_class('ww-aero-page');
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_wolfwhale/parent', $data);
