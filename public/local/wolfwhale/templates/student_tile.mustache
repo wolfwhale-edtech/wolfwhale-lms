@@ -23,7 +23,9 @@
     <a class="ww-tile-link" href="{{url}}" aria-label="{{speech}}" title="{{speech}}">
         <span class="ww-tile-icon" aria-hidden="true">
             {{#avatar}}{{{.}}}{{/avatar}}
-            {{^avatar}}<img class="ww-picture" src="{{artroot}}/{{id}}.png" width="256" height="200" alt="">{{/avatar}}
+            {{^avatar}}
+                <img class="ww-picture" src="{{artroot}}/{{id}}.png" width="256" height="200" alt="" decoding="async" fetchpriority="low">
+            {{/avatar}}
         </span>
         <span class="ww-tile-word">{{word}}</span>
         {{#ispoints}}
