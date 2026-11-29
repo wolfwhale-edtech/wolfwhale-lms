@@ -150,6 +150,8 @@ class home {
             'goals' => $goals,
             'screenspeech' => implode(' ', $speech),
             'read' => get_string('read', 'local_wolfwhale'),
+            // Distinguish logins and impersonated users on a shared computer without exposing their identifiers.
+            'rewardsession' => hash_hmac('sha256', 'local_wolfwhale/rewards/' . $USER->id, sesskey()),
         ];
     }
 
@@ -208,14 +210,16 @@ class home {
         $word = get_string('badges', 'local_wolfwhale');
         $url = (new \moodle_url('/badges/mybadges.php'))->out(false);
         $count = count($badges);
+        $fact = (string) $count;
         if ($count === 0) {
-            return self::tile('badges', $word, get_string('none', 'local_wolfwhale'), true, $url);
-        }
-        if ($count === 1) {
+            $fact = get_string('none', 'local_wolfwhale');
+        } else if ($count === 1) {
             $badge = reset($badges);
-            return self::tile('badges', $word, self::plain_name($badge->name), false, $url);
+            $fact = self::plain_name($badge->name);
         }
-        return self::tile('badges', $word, (string) $count, false, $url);
+        $tile = self::tile('badges', $word, $fact, $count === 0, $url);
+        $tile['badgecount'] = $count;
+        return $tile;
     }
 
     /**
