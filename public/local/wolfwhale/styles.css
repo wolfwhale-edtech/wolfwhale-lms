@@ -1237,25 +1237,31 @@ body.ww-aero-student {
 .ww-aero-student .navbar .navbar-brand {
     /* stylelint-disable-next-line declaration-no-important -- Overrides the Boost utility on this element. */
     display: inline-flex !important;
-    gap: calc(clamp(.3rem, .8vw, .8rem));
+    align-items: center;
+    flex: 0 1 auto;
     min-height: 44px;
-    max-width: 34%;
+    max-width: none;
     /* stylelint-disable-next-line declaration-no-important -- Overrides the Boost utility on this element. */
     margin-inline-end: calc(clamp(.2rem, 1.3vw, 1.25rem)) !important;
-    color: var(--ww-bar-ink);
-    font: 750 calc(clamp(1rem, 3.3vw, 3.23rem))/1 system-ui, sans-serif;
-    letter-spacing: -.027em;
+    /* Site name stays in the link. The official logo is the visible mark. */
+    font-size: 0;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
+/* Official logo on a white pill. Height drives the width at the file's ratio, so it is never stretched.
+   The whale, WOLFWHALE and Learning Management System stay together. */
 .ww-aero-student .navbar-brand:not(:has(.logo))::before {
     content: "";
     flex: 0 0 auto;
-    width: calc(clamp(2rem, 5.8vw, 5.7rem));
-    height: calc(var(--ww-bar-height) - 1.25rem);
-    background: center / contain no-repeat url("[[pix:local_wolfwhale|aero/brand]]");
+    box-sizing: content-box;
+    height: calc(var(--ww-bar-height) - .85rem);
+    width: calc((var(--ww-bar-height) - .85rem) * 3.126);
+    padding: .1rem .35rem;
+    border: 1px solid #f4fbff;
+    border-radius: 999px;
+    background: #fff center / contain no-repeat url("[[pix:theme|logo]]");
+    background-origin: content-box;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 2px #8ec8e266;
 }
 
 .ww-aero-student .navbar .primary-navigation {
@@ -1358,23 +1364,19 @@ body.ww-aero-student {
     .ww-aero-student .navbar .navbar-brand {
         /* stylelint-disable-next-line declaration-no-important -- Overrides the Boost utility on this element. */
         margin-inline-end: 0 !important;
-        max-width: 38%;
-        font-size: calc(clamp(1rem, 4.25vw, 1.45rem));
+        max-width: 58%;
+        font-size: 0;
     }
     .ww-aero-student .navbar-brand:not(:has(.logo))::before {
-        width: calc(clamp(1.3rem, 6vw, 2.5rem));
+        height: calc(var(--ww-bar-height) - 1.35rem);
+        width: calc((var(--ww-bar-height) - 1.35rem) * 3.126);
+        padding: .08rem .2rem;
     }
     .ww-aero-student #usernavigation :is(.popover-region-toggle, #user-menu-toggle) {
         padding: .15rem;
     }
     .ww-aero-student .navbar #usernavigation {
         gap: 2px;
-    }
-}
-
-@media (max-width: 359.98px) {
-    .ww-aero-student .navbar-brand:not(:has(.logo))::before {
-        display: none;
     }
 }
 

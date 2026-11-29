@@ -10,7 +10,7 @@ This baseline is Moodle v5.3.1, commit `cfe123f26fc7071981fe949cb16cd5a08a8234f1
 
 ## Student home icons
 
-The icons on the student home (`public/local/wolfwhale/templates/home.mustache`) are original drawings by WolfWhale EdTech: a sun, a clock, a medal, a speech bubble, a book, and a speaker. They are part of WolfWhale LMS and are licensed under GPL v3 with the rest of the project. No icon font or icon service is used.
+The student home picture tiles (`public/local/wolfwhale/pix/aero/`) are WolfWhale Aero launcher pictures for Today, Due, Badges, Messages, Courses, and Library. They are part of WolfWhale LMS and are licensed under GPL v3. The navigation mark is the official WolfWhale logo (`public/theme/wolfwhale/pix/logo.svg`, with a small PNG fallback). It keeps the whale, WOLFWHALE, and Learning Management System together. The speech control (`public/local/wolfwhale/templates/speaker_icon.mustache`) is an original drawing of a speaker. No icon font or icon service is used.
 
 The icons on the teacher home (`public/local/wolfwhale/templates/teacher.mustache`) are original drawings by WolfWhale EdTech: a page and pencil, a check mark, two people, a speech bubble, a person with an exclamation, a grid, and a speaker. They are part of WolfWhale LMS and are licensed under GPL v3 with the rest of the project. No icon font or icon service is used.
 
