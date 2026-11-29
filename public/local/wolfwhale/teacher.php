@@ -28,7 +28,9 @@ require_login();
 \local_wolfwhale\teacher::require_teacher();
 
 $data = \local_wolfwhale\teacher::export();
-\local_wolfwhale\teacher::setup_page('home', \local_wolfwhale\teacher::url());
+\local_wolfwhale\teacher::setup_page('teacherdashboard', \local_wolfwhale\teacher::url());
+
+$PAGE->add_body_class('ww-aero-page');
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_wolfwhale/teacher', $data);

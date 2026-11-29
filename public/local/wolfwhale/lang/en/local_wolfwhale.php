@@ -58,6 +58,7 @@ $string['read'] = 'Read';
 $string['report'] = 'Report';
 $string['speech'] = '{$a->word}. {$a->fact}';
 $string['stuck'] = 'Stuck';
+$string['teacherdashboard'] = 'Teacher dashboard';
 $string['term1'] = 'Term 1';
 $string['term2'] = 'Term 2';
 $string['today'] = 'Today';
