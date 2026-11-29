@@ -1258,8 +1258,8 @@ body.ww-aero-student .ww-student::after {
 }
 
 .ww-workspace .ww-tile:is(.ww-tile-points, .ww-tile-goal, .ww-tile-attendance) {
-    --ww-glyph: #149a9a;
-    --ww-glyph-light: #59c7b7;
+    --ww-glyph: #147e80;
+    --ww-glyph-light: #259d94;
     --ww-glyph-dark: #10686d;
     --ww-tint: #d6f2e8;
 }
@@ -1305,6 +1305,15 @@ body.ww-aero-student .ww-student::after {
 
 .ww-workspace .ww-tile-icon [fill="#fff"] { fill: var(--ww-glyph-dark); }
 .ww-workspace .ww-tile-icon [stroke="#fff"] { stroke: var(--ww-glyph-dark); }
+
+.ww-workspace .ww-tile:is(.ww-tile-marking, .ww-tile-marks) .ww-tile-icon {
+    color: #392900;
+    background: linear-gradient(165deg, #fff1ab, #f3cd61 46%, #e6b325 48%, #f7d05f);
+}
+
+.ww-workspace .ww-tile:is(.ww-tile-marking, .ww-tile-marks) .ww-tile-icon [stroke="#fff"] {
+    stroke: #fff0bc;
+}
 
 .ww-workspace .ww-tile-detail {
     display: flex;
