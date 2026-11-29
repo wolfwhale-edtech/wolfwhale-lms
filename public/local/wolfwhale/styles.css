@@ -1535,3 +1535,48 @@ body.ww-aero-student .ww-student::after {
         height: 1.8rem;
     }
 }
+
+/* Family results stay next to their destination and the selected child stays visible. */
+.ww-parent .ww-home-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ww-parent .ww-tile.ww-tile-badges {
+    --ww-glyph: #147e80;
+    --ww-glyph-light: #259d94;
+    --ww-glyph-dark: #10686d;
+    --ww-tint: #d6f2e8;
+}
+
+.ww-parent .ww-family-reward {
+    color: #2c536a;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.ww-parent .ww-child {
+    min-height: 46px;
+    padding: .45rem 1.15rem;
+    font-size: 1.14rem;
+    border: 1px solid #7795a4;
+    border-radius: 2rem;
+    background: var(--ww-pearl);
+}
+
+.ww-parent .ww-child[aria-current="page"] {
+    color: #fff;
+    border-color: #164b69;
+    background: linear-gradient(#276d92, #174869);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+@media (max-width: 40rem) {
+    .ww-parent .ww-home-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ww-parent .ww-child {
+        width: auto;
+    }
+}

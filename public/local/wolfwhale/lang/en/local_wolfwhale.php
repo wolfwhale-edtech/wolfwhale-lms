@@ -47,6 +47,7 @@ $string['nothingdue'] = 'Nothing due';
 $string['nothingtoday'] = 'Nothing today';
 $string['overdue'] = 'Overdue';
 $string['parent'] = 'Parent';
+$string['parentdashboard'] = 'Parent dashboard';
 $string['parentroledesc'] = 'Can see one child\'s marks, attendance, due work, badges, and report.';
 $string['parents'] = 'Parents';
 $string['pluginname'] = 'WolfWhale home';
