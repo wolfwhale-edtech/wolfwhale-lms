@@ -28,7 +28,9 @@ require_login();
 \local_wwadmin\scope::require_admin();
 
 $data = \local_wwadmin\home::export();
-\local_wwadmin\home::setup('home', \local_wwadmin\scope::url());
+\local_wwadmin\home::setup('admindashboard', \local_wwadmin\scope::url());
+
+$PAGE->add_body_class('ww-aero-page');
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_wwadmin/home', $data);

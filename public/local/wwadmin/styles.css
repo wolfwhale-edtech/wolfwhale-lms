@@ -421,3 +421,29 @@ button.ww-action {
 .ww-back {
     margin-bottom: 1rem;
 }
+
+/* The school dashboard keeps the isolation status and export actions easy to recognize. */
+.ww-admin .ww-tile:is(.ww-tile-sovereignty, .ww-tile-export, .ww-tile-licences) {
+    --ww-glyph-dark: #79530e;
+    --ww-tint: #f6ecd2;
+}
+
+.ww-admin .ww-tile:is(.ww-tile-sovereignty, .ww-tile-export, .ww-tile-licences) .ww-tile-icon {
+    color: #392900;
+    background: linear-gradient(165deg, #fff1ab, #f3cd61 46%, #e6b325 48%, #f7d05f);
+}
+
+.ww-admin .ww-tile:is(.ww-tile-sovereignty, .ww-tile-export, .ww-tile-licences) .ww-tile-icon [stroke="#fff"] {
+    stroke: #ffefb9;
+}
+
+.ww-admin .ww-tile:is(.ww-tile-export, .ww-tile-licences) .ww-tile-icon [fill="#fff"] {
+    fill: #ffefb9;
+}
+
+.ww-admin .ww-tile.ww-tile-people {
+    --ww-glyph: #3d4db8;
+    --ww-glyph-light: #8997eb;
+    --ww-glyph-dark: #313c91;
+    --ww-tint: #dfe6fe;
+}

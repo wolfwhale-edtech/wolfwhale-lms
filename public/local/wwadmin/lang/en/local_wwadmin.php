@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['active'] = 'Active';
 $string['add'] = 'Add';
 $string['added'] = 'Added';
+$string['admindashboard'] = 'Admin dashboard';
 $string['attendance'] = 'Attendance';
 $string['categories'] = 'Categories';
 $string['classes'] = 'Classes';
