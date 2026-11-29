@@ -21,19 +21,22 @@
 
     The icons in this file are original WolfWhale artwork, GPL v3.
 }}
-<div class="ww-home">
-    <button type="button" class="ww-speak ww-read" data-ww-speech="{{screenspeech}}" hidden>
-        <svg class="ww-speak-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <path d="M8 24h12l14-12v40L20 40H8z" fill="currentColor"/>
-            <path d="M42 22a14 14 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-            <path d="M48 14a24 24 0 0 1 0 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <span>{{read}}</span>
-    </button>
+<div class="ww-home ww-launcher ww-workspace ww-admin">
+    <div class="ww-launcher-head">
+        <h2>{{#str}}admindashboard, local_wwadmin{{/str}}</h2>
+        <button type="button" class="ww-speak ww-read" data-ww-speech="{{screenspeech}}" hidden>
+            <svg class="ww-speak-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M8 24h12l14-12v40L20 40H8z" fill="currentColor"/>
+                <path d="M42 22a14 14 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <path d="M48 14a24 24 0 0 1 0 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span>{{read}}</span>
+        </button>
+    </div>
     <div class="ww-home-tiles">
         {{#tiles}}
         <article class="ww-tile ww-tile-{{id}}{{#empty}} is-empty{{/empty}}">
-            <a class="ww-tile-link" href="{{url}}">
+            <a class="ww-tile-link" href="{{url}}" aria-label="{{speech}}">
                 <span class="ww-tile-icon" aria-hidden="true">
                     {{#ispeople}}
                     <svg viewBox="0 0 64 64" focusable="false">
@@ -126,10 +129,12 @@
                     </svg>
                     {{/islibrary}}
                 </span>
-                <span class="ww-tile-word">{{word}}</span>
-                <span class="ww-tile-fact">{{fact}}</span>
+                <span class="ww-tile-detail">
+                    <span class="ww-tile-word">{{word}}</span>
+                    {{^empty}}<span class="ww-tile-fact">{{fact}}</span>{{/empty}}
+                </span>
             </a>
-            <button type="button" class="ww-speak" data-ww-speech="{{speech}}" aria-label="{{speech}}" hidden>
+            <button type="button" class="ww-speak" data-ww-speech="{{speech}}" aria-label="{{read}} {{speech}}" hidden>
                 <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
                     <path d="M8 24h12l14-12v40L20 40H8z" fill="currentColor"/>
                     <path d="M42 22a14 14 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
